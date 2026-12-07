@@ -37,6 +37,26 @@ src/app/
 
 Una vista rápida vale la pena cuando el listado tiene contexto que quieres conservar (por ejemplo, el scroll de una galería) **y** cada detalle necesita un enlace propio. Para una confirmación de borrado que no tiene sentido compartir, un modal con estado local es más simple.
 
+## Experimento local: qué conviene precargar
+
+Next.js 16.5 permite preparar más contenido para un enlace que el usuario probablemente seguirá. El experimento compara dos enlaces a la misma foto:
+
+| Enlace | Antes de hacer clic |
+| --- | --- |
+| Catálogo: `prefetch={true}` | Precarga el título, que depende de la URL. La nota espera a la navegación. |
+| Siguiente foto: `prefetch="navigation"` | Precarga el título y también la nota cacheada que normalmente queda diferida por `navigation()`. |
+
+El detalle final es idéntico. Reservar la segunda opción para un enlace de alta intención evita pedir ese contenido por adelantado para todo un catálogo. La comparación observa texto en respuestas de React Server Components, no el tiempo de carga ni la descarga de imágenes.
+
+```sh
+pnpm build:prefetch
+pnpm start:prefetch --port 3418
+```
+
+Abre [la comparación local](http://localhost:3418/). En la pestaña **Red**, filtra por `/foto/costa`: antes de hacer clic, compara las respuestas de precarga de ambas opciones. Al cambiar de opción, la página se vuelve a cargar para no reutilizar la caché de navegación de la anterior. Las pruebas de Playwright comprueban esa misma diferencia.
+
+El código está en [`experiments/selective-prefetch/`](experiments/selective-prefetch/). Este build habilita Cache Components y Partial Prefetching solo para el experimento. La demo en Vercel sigue siendo la galería original y conserva el HTTP 404 de las fotos inexistentes. Consulta la [API de `navigation()`](https://nextjs.org/docs/app/api-reference/functions/navigation#prefetching-deferred-content-for-a-likely-navigation).
+
 ## Verificación
 
 ```sh
@@ -44,7 +64,7 @@ pnpm exec playwright install chromium
 pnpm check
 ```
 
-Usa Node.js 24 y la versión de pnpm indicada en `package.json`. `pnpm check` corre lint, tipos, compilación y Playwright sobre `next start`. GitHub Actions ejecuta la misma secuencia en PRs y en `main`.
+Usa Node.js 24 y la versión de pnpm indicada en `package.json`. `pnpm check` ejecuta lint y la validación de tipos, compila ambas aplicaciones y las prueba con Playwright. GitHub Actions ejecuta la misma secuencia en PRs y en `main`.
 
 ## Despliegue automático
 

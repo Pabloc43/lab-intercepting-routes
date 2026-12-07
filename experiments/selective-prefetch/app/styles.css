@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+  font: 1.125rem/1.6 system-ui, sans-serif;
+  color: #edf2f7;
+  background: #111820;
+}
+
+body {
+  max-inline-size: 40rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+
+h1, h2 {
+  line-height: 1.2;
+}
+
+.eyebrow {
+  color: #aadbc9;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+button {
+  border: 1px solid #78938a;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: #222f39;
+  cursor: pointer;
+}
+
+section {
+  margin-block: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #526775;
+  border-radius: 0.5rem;
+}
+
+section > :first-child {
+  margin-block-start: 0;
+}
+
+a {
+  color: #aadbc9;
+}
